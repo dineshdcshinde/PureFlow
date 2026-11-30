@@ -21,52 +21,83 @@ Block video ads, skip sponsors and hide Shorts. Ad-free, distraction-free watchi
 
 **Description** (paste as is)
 ```
-PureFlow makes watching videos calm again. No ads, fewer distractions, and nothing about you ever leaves your browser.
+Watch videos without ads and without distractions. Browse every website without ads too.
+
+PureFlow is free, simple and private. Install it, open a video or any website, and the ads are gone. Nothing to set up.
 
 NEW IN v2.0.0
-• The floating PureFlow button: speed, quality, screenshot, repeat a part, focus and all settings in one row on the video
-• No ads on every website, not only on videos. One switch per site if a page needs its ads
-• Pick your picture quality (144p to 8K), and every video starts in it
-• No black screen between videos: the next one plays right away
-• Save a screenshot (Shift+S) and repeat part of a video (Shift+L)
-• Volume with the mouse wheel (optional)
-• After installing, a short welcome page shows you how everything works
 
-WHAT IT DOES
-• Blocks video ads, banner ads and sponsored cards
-• If an ad still slips in, it is muted at once and skipped
-• Focus mode: hide Shorts, comments, recommendations and end-of-video suggestions
-• Playback speed from 1x to 3x, applied the moment you tap it
-• Skip sponsor parts inside videos (optional)
-• Support creators: allow ads on channels you choose
-• See how many ads were blocked and how much time you saved
-• Light and dark mode, plus a friendly greeting with your name
+✓ The PureFlow button
+A small round button on every video. Tap it for speed, picture quality, screenshot, repeat a part, focus mode and all settings, in one row. Drag it anywhere you like.
 
-HOW TO USE
+✓ No ads on every website
+News sites, blogs, recipe pages: banner and pop-up ads are removed there too, not only on videos. If a site ever looks broken, switch PureFlow off for just that site.
+
+✓ Choose your picture quality
+Every video starts in the quality you pick, from 144p up to 8K.
+
+✓ No black screen between videos
+The next video starts right away. No more waiting on a countdown.
+
+✓ Screenshot and repeat
+Save the picture on screen in one click (Shift+S), or repeat one part of a video again and again (Shift+L). Great for songs, workouts and lessons.
+
+✓ Volume with the mouse wheel (optional)
+Scroll over the video to make it louder or quieter.
+
+✓ A short welcome page
+After installing, a simple page shows you how everything works.
+
+WHAT YOU GET
+
+✓ No ads
+Video ads, banner ads and pop-up ads are removed. If one ever sneaks through, PureFlow mutes it and skips it for you.
+
+✓ Focus mode
+Hide Shorts, comments and suggested videos with one tap. Watch the video you came for, then get on with your day.
+
+✓ Faster playback
+Speed up any video, from 1x to 3x. Great for lessons, podcasts and long videos.
+
+✓ Skip sponsor talk (optional)
+Jump past the "this video is sponsored by…" parts automatically. Turn it on only if you want it.
+
+✓ Support creators you love
+Want to help a favourite channel? Allow ads on just that channel with one switch.
+
+✓ See your savings
+PureFlow shows how many ads it blocked and how much time you saved.
+
+HOW TO START
+
 1. Click "Add to Chrome", then "Add extension". A welcome page opens and shows you around.
-2. Click the puzzle icon at the top right of Chrome and pin PureFlow.
-3. Open any video or website. Ads are blocked straight away, nothing to set up.
-4. On a video, tap the round PureFlow button (bottom right) for speed, quality, screenshot and more.
-5. Want to support a creator? Open one of their videos, click the PureFlow icon and switch on "Allow ads on this channel".
-6. Need a break? Use the switch at the top of the popup to pause PureFlow.
-7. See the guide again any time: PureFlow icon → "What's new and how to use".
+2. Click the puzzle icon at the top right of Chrome (next to your profile picture) and pin PureFlow.
+3. Open any video or website. That's it, the ads are gone.
+4. On a video, tap the round PureFlow button at the bottom right for speed, quality, screenshot and more.
 
-LIGHT AND FAST
-PureFlow uses Chrome's built-in blocking engine, so pages load faster, not slower. On videos, its extra tools only run while a video is open.
+YOUR PRIVACY
 
-PRIVATE BY DESIGN
-• No account, no tracking, no analytics
-• Your settings and stats stay in your browser
+• No sign-up, no account
+• We don't track you or collect your data
+• Your settings stay on your computer
 • On other websites, blocking happens inside your browser. The pages you visit are never sent or stored anywhere
-• Sponsor skip is off until you turn it on. When on, it sends only a 4-character code to SponsorBlock, never the video or anything about you
 
-CREDITS
-Sponsor segment data from SponsorBlock (sponsor.ajay.app), licensed CC BY-NC-SA 4.0.
+Light and fast. PureFlow uses Chrome's built-in blocking engine, so pages load faster, not slower.
 
-PureFlow is an independent project. Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. YouTube is a trademark of Google LLC.
+QUESTIONS
+
+Is it free? Yes, 100% free.
+Do I need to set anything up? No. It works the moment you install it.
+Can I pause it? Yes. Use the switch at the top of the PureFlow window.
+A website looks broken? Click the PureFlow icon on that site and switch off "Block ads on this site".
+Where can I see how it works again? Click the PureFlow icon, then "What's new and how to use".
+
+Sponsor skip data from SponsorBlock (sponsor.ajay.app), CC BY-NC-SA 4.0. Website ad blocking uses EasyList (easylist.to).
+
+PureFlow is an independent project, not affiliated with YouTube or Google LLC. YouTube is a trademark of Google LLC.
 ```
 
-**Category:** Tools
+**Category:** Privacy & Security
 **Language:** English
 
 **Images** (all in `store/images/`, already the exact sizes Google asks for)
