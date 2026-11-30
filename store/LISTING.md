@@ -86,7 +86,7 @@ Upload the screenshots in this order (1 to 5). The first one is what people see 
 **Additional fields**
 - Official URL: leave empty, or your site (dineshshinde.com) if it is verified in Search Console
 - Homepage URL: the public guide, `docs/index.html` (e.g. https://dineshdcshinde.github.io/PureFlow/ once GitHub Pages is on)
-- Support URL: your email or GitHub issues page
+- Support URL: https://github.com/dineshdcshinde/PureFlow/issues
 
 ---
 
@@ -97,27 +97,28 @@ PureFlow runs on, so the domain `youtube.com` appears here. Leave it, it is requ
 
 **Single purpose**
 ```
-PureFlow improves watching videos on youtube.com by removing ads and distractions (Shorts, comments, recommendations, end-of-video suggestions) and giving simple playback controls (speed, optional sponsor skip).
+PureFlow is an ad blocker: it removes ads and distractions while you watch videos and browse the web. On youtube.com it removes video ads and optional distractions (Shorts, comments, recommendations) and adds simple playback controls; on other websites it blocks ad servers and hides empty ad boxes using the public EasyList.
 ```
 
-**Permission justifications**
+**Permission justifications** (v2.0.0 asks for all websites and activeTab. Both are new since 1.0.0, so fill in every row.)
 | Permission | Paste this |
 |---|---|
-| declarativeNetRequest | Blocks requests to known ad servers on youtube.com using Chrome's built-in rule engine. Also lets ads through on channels the user chooses to support. |
-| scripting | Starts PureFlow in youtube.com tabs that were already open when the extension was installed, updated or switched on, so the user doesn't have to reload them. |
-| storage | Saves the user's settings (on/off, focus mode, speed) and local stats (ads blocked, time saved). |
-| Host permission (www.youtube.com, m.youtube.com) | PureFlow only works on youtube.com: it removes ads from the video player and hides page parts the user chose to hide. It runs on no other site. |
+| declarativeNetRequest | Blocks requests to known ad servers (YouTube ad servers and the public EasyList) using Chrome's built-in rule engine. Also lets ads through on channels and websites the user chooses to allow. |
+| scripting | Starts PureFlow in tabs that were already open when it was installed or switched on, and hides ad boxes on a website right away when the user turns blocking on for it, without a reload. |
+| storage | Saves the user's settings (on/off, focus mode, speed, quality, sites where ads are allowed) and local stats (ads blocked, time saved). |
+| activeTab | When the user opens the popup, reads the current tab's address to show the "Block ads on this site" switch for that site, and reloads that tab when the user turns blocking off for it. |
+| Host permission (all websites) | Needed to block ads on every website the user visits, not only YouTube: ad-server requests are blocked and empty ad boxes are hidden on the page. Everything happens inside the browser; no page content or browsing history is collected or sent anywhere. Users can turn this off per site or completely. |
 
 **Remote code:** No, I am not using remote code.
 
 **Data usage:** tick only
 - [x] Website content (only when the optional "Skip sponsor parts" setting is on: the first 4 characters of a SHA-256 hash of the video id are sent to SponsorBlock. Off by default.)
 
-Leave everything else unticked. The optional first name never leaves the computer, so it is not "collected".
+Leave everything else unticked. The optional first name never leaves the computer, so it is not "collected". The same goes for website addresses: PureFlow uses a site's name only on the computer, to pick that site's ad-box rules, and never sends or stores the pages you visit.
 
 **Certify all three boxes** (not selling data, not using it for other purposes, not for credit/lending).
 
-**Privacy policy URL:** the link where you put `store/privacy.html` online.
+**Privacy policy URL:** https://dineshdcshinde.github.io/PureFlow/privacy.html (once GitHub Pages is on, see `store/README.md`).
 
 ---
 

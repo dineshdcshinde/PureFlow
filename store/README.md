@@ -11,7 +11,7 @@ Everything Google asks for is in this folder:
 | `images/` | Store icon, 5 screenshots, small and marquee promo tiles, all at the right sizes |
 
 ## 1. Put the two pages online (5 min, free)
-1. In `privacy.html`, replace `YOUR-SUPPORT-EMAIL` with your real email. The user guide is `docs/index.html` (built from `src/welcome/` by `npm run build`).
+1. The privacy contact is the GitHub issues page. The user guide is `docs/index.html` (built from `src/welcome/` by `npm run build`).
 2. Go to https://app.netlify.com/drop and drag both files in together (or put them on dineshshinde.com/pureflow/).
 3. Copy the links.
 

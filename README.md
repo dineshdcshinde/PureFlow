@@ -3,7 +3,7 @@
 **Watch videos without ads and without distractions, and browse every website without ads.**
 Free, light and private. One code base for **Chrome**, **Edge** and **Firefox**.
 
-![Version](https://img.shields.io/badge/version-3.0.0-blue)
+![Version](https://img.shields.io/badge/version-2.0.0-blue)
 ![Browsers](https://img.shields.io/badge/browsers-Chrome%20%7C%20Edge%20%7C%20Firefox-green)
 ![Privacy](https://img.shields.io/badge/data%20collected-none-brightgreen)
 
@@ -60,14 +60,12 @@ Free, light and private. One code base for **Chrome**, **Edge** and **Firefox**.
 - [x] Screenshot and loop buttons on the player bar
 - [x] Hide the "Experiencing interruptions?" popup
 - [x] Popup shows only the qualities the open video has (144p to 8K)
-
-**Version 3.0.0**
-
 - [x] Floating PureFlow button on YouTube: one row for speed, quality, screenshot, loop, focus and settings
 - [x] All settings in a panel you can drag anywhere on the page
 - [x] One-tap focus mode (hide Shorts, comments, suggestions and end screens together)
 - [x] Block ads on every website, not only YouTube (EasyList)
 - [x] Turn ad blocking off for one website, and see how many ads were blocked on the page
+- [x] Welcome page after installing, and "What's new" after each new release
 
 Have an idea? [Open an issue](../../issues) and tell us.
 
