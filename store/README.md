@@ -27,5 +27,5 @@ Everything Google asks for is in this folder:
 4. **Submit for review**. The first review usually takes a few days.
 
 ## Every update after that
-Bump `version` in `brand.json`, run `npm run zip`, upload `store/pureflow-chrome-<version>.zip`, submit.
+Bump `version` in `brand.json`, run `npm run zip`, upload `pureflow-chrome-<version>.zip` (same file in `dist/` and `store/`), submit.
 (`npm run zip` always builds fresh, so the `_metadata` folder Chrome adds after "Load unpacked" never ends up in the upload.)

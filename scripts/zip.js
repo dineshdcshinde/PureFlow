@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 /*
  * scripts/zip.js
- * Makes the file you upload to a store: store/pureflow-<browser>-<version>.zip
+ * Makes the file you upload to a store, in two places (same file):
+ *   dist/pureflow-<browser>-<version>.zip    next to the dist/<browser> folder it was made from
+ *   store/pureflow-<browser>-<version>.zip   next to the listing text and images
  *
  *   npm run zip              -> Chrome
  *   npm run zip -- edge      -> Edge (or firefox)
@@ -24,7 +26,8 @@ const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, "brand.json"), "u
 
 build(platform);
 const src = path.join(ROOT, "dist", platform);
-const out = path.join(ROOT, "store", `pureflow-${platform}-${version}.zip`);
+const name = `pureflow-${platform}-${version}.zip`;
+const out = path.join(ROOT, "dist", name);  // beside dist/<browser>, never inside it
 fs.rmSync(out, { force: true });
 
 // Windows 10+ and macOS have bsdtar, which writes zips with forward-slash paths (stores need that).
@@ -32,4 +35,7 @@ const tar = process.platform === "win32" ? path.join(process.env.SystemRoot || "
 if (process.platform === "linux") execFileSync("zip", ["-qr", out, "."], { cwd: src });
 else execFileSync(tar, ["-a", "-c", "-f", out, "-C", src, ...fs.readdirSync(src)]);
 
-console.log(`ready to upload: store/${path.basename(out)}  (${Math.round(fs.statSync(out).size / 1024)} KB)`);
+fs.copyFileSync(out, path.join(ROOT, "store", name));
+console.log(`ready to upload (${Math.round(fs.statSync(out).size / 1024)} KB):
+  dist/${name}
+  store/${name}`);
