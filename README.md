@@ -154,7 +154,7 @@ You need [Node.js](https://nodejs.org) 18 or newer.
 
 ```bash
 npm install          # installs test tools
-npm run build        # builds dist/chrome, dist/edge and dist/firefox
+npm run build        # builds dist/chrome, dist/edge, dist/firefox and the upload zips (dist/*.zip)
 ```
 
 Then load it in your browser:
