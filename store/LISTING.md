@@ -52,11 +52,12 @@ HOW TO USE
 7. See the guide again any time: PureFlow icon → "What's new and how to use".
 
 LIGHT AND FAST
-PureFlow uses Chrome's built-in blocking engine and only runs where it is needed. Nothing runs in the background when you are not watching.
+PureFlow uses Chrome's built-in blocking engine, so pages load faster, not slower. On videos, its extra tools only run while a video is open.
 
 PRIVATE BY DESIGN
 • No account, no tracking, no analytics
 • Your settings and stats stay in your browser
+• On other websites, blocking happens inside your browser. The pages you visit are never sent or stored anywhere
 • Sponsor skip is off until you turn it on. When on, it sends only a 4-character code to SponsorBlock, never the video or anything about you
 
 CREDITS
