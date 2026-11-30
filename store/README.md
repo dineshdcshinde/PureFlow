@@ -6,7 +6,7 @@ Everything Google asks for is in this folder:
 |---|---|
 | `pureflow-chrome-<version>.zip` | The file you upload |
 | `LISTING.md` | All the text to copy into the dashboard, field by field |
-| `privacy.html` | Privacy policy (put it online, paste the link) |
+| Privacy policy | Lives in `docs/privacy.html` (the only copy). Online at https://dineshdcshinde.github.io/PureFlow/privacy.html |
 | `images-src/` | Source of screenshots 2, 3 and 5. Re-make them with `node store/images-src/render.js` |
 | `images/` | Store icon, 5 screenshots, small and marquee promo tiles, all at the right sizes |
 

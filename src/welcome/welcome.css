@@ -213,3 +213,8 @@ summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; b
 /* "Every button on the PureFlow bar" picture: the picture is white, so its card is too */
 .figure { margin: 0 0 16px; padding: 8px; background: #fff; }
 .figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+
+/* Top right: privacy policy link and version */
+.nav { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 600; }
+.nav a { color: var(--text); text-decoration: none; }
+.nav a:hover { color: var(--accent); text-decoration: underline; }
