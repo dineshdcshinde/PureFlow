@@ -8,6 +8,7 @@
     "build:edge": "node scripts/build.js edge",
     "build:firefox": "node scripts/build.js firefox",
     "build:docs": "node scripts/build.js docs",
+    "zip": "node scripts/zip.js",
     "test": "node scripts/build.js && node tests/test.js",
     "filters": "node scripts/filters.js"
   },
