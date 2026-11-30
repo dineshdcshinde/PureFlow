@@ -33,6 +33,7 @@ Free, light and private. One code base for **Chrome**, **Edge** and **Firefox**.
 | **All settings on the page** | The ⚙ in that row opens every setting in a panel on the page. Drag it by its top bar |
 | **Pause switch** | Turn PureFlow off and on from the popup |
 | **Light and dark mode** | Plus a friendly greeting with your name |
+| **Welcome page** | Opens after installing ("You're all set" + 3 steps) and after each new release ("What's new"). Small fixes never open a tab. Open it any time from the popup: **What's new and how to use** |
 
 ---
 
@@ -138,12 +139,13 @@ src/                    THE ENGINE: same code for every browser
   filters/              Ad boxes to hide on other websites (from EasyList)
   popup/                The settings page (toolbar popup, and the All settings panel)
   panel/panel.js        All settings, as a draggable panel on the YouTube page
+  welcome/              Welcome and what's new page (also the public guide, docs/index.html)
   icons/
 scripts/build.js        src + platform -> dist/<browser>
 scripts/filters.js      EasyList -> rules/web-ads.json and filters/ (npm run filters)
 tests/test.js           Automated tests
-store/                  Store listing text, images and privacy policy
-docs/                   Public pages (privacy policy)
+store/                  Store listing text, images (images-src/ = their source) and privacy policy
+docs/                   Public pages: the guide (index.html, built from src/welcome) and privacy policy
 ```
 
 ---

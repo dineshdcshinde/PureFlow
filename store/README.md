@@ -7,11 +7,11 @@ Everything Google asks for is in this folder:
 | `pureflow-chrome-<version>.zip` | The file you upload |
 | `LISTING.md` | All the text to copy into the dashboard, field by field |
 | `privacy.html` | Privacy policy (put it online, paste the link) |
-| `how-to-use.html` | Simple guide for users (optional homepage link) |
+| `images-src/` | Source of screenshots 2, 3 and 5. Re-make them with `node store/images-src/render.js` |
 | `images/` | Store icon, 5 screenshots, small and marquee promo tiles, all at the right sizes |
 
 ## 1. Put the two pages online (5 min, free)
-1. In `privacy.html` and `how-to-use.html`, replace `YOUR-SUPPORT-EMAIL` with your real email.
+1. In `privacy.html`, replace `YOUR-SUPPORT-EMAIL` with your real email. The user guide is `docs/index.html` (built from `src/welcome/` by `npm run build`).
 2. Go to https://app.netlify.com/drop and drag both files in together (or put them on dineshshinde.com/pureflow/).
 3. Copy the links.
 

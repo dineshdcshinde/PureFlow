@@ -119,6 +119,9 @@ kbd { font: inherit; font-size: 10.5px; padding: 0 4px; border: 1px solid var(--
 .link { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--muted); cursor: pointer; }
 .link:hover { color: var(--text); }
 .dot { color: var(--muted); }
+.whats-new { padding: 4px 16px 6px; }
+.whats-new .link { color: var(--accent); font-weight: 600; }
+.whats-new .link:hover { color: var(--accent); text-decoration: underline; }
 .disclaimer { padding: 0 16px 12px; color: var(--muted); font-size: 10.5px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

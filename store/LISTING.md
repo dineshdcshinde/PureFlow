@@ -23,6 +23,15 @@ Block video ads, skip sponsors and hide Shorts. Ad-free, distraction-free watchi
 ```
 PureFlow makes watching videos calm again. No ads, fewer distractions, and nothing about you ever leaves your browser.
 
+NEW IN v2.0.0
+• The floating PureFlow button: speed, quality, screenshot, repeat a part, focus and all settings in one row on the video
+• No ads on every website, not only on videos. One switch per site if a page needs its ads
+• Pick your picture quality (144p to 8K), and every video starts in it
+• No black screen between videos: the next one plays right away
+• Save a screenshot (Shift+S) and repeat part of a video (Shift+L)
+• Volume with the mouse wheel (optional)
+• After installing, a short welcome page shows you how everything works
+
 WHAT IT DOES
 • Blocks video ads, banner ads and sponsored cards
 • If an ad still slips in, it is muted at once and skipped
@@ -34,11 +43,13 @@ WHAT IT DOES
 • Light and dark mode, plus a friendly greeting with your name
 
 HOW TO USE
-1. Install PureFlow, then click the puzzle icon in Chrome and pin PureFlow.
-2. Open any video. Ads are blocked straight away, nothing to set up.
-3. Click the PureFlow icon to turn on focus mode, set your speed or add your name.
-4. Want to support a creator? Open one of their videos and switch on "Allow ads on this channel".
-5. Need a break from PureFlow? Use the switch at the top of the popup to pause it.
+1. Click "Add to Chrome", then "Add extension". A welcome page opens and shows you around.
+2. Click the puzzle icon at the top right of Chrome and pin PureFlow.
+3. Open any video or website. Ads are blocked straight away, nothing to set up.
+4. On a video, tap the round PureFlow button (bottom right) for speed, quality, screenshot and more.
+5. Want to support a creator? Open one of their videos, click the PureFlow icon and switch on "Allow ads on this channel".
+6. Need a break? Use the switch at the top of the popup to pause PureFlow.
+7. See the guide again any time: PureFlow icon → "What's new and how to use".
 
 LIGHT AND FAST
 PureFlow uses Chrome's built-in blocking engine and only runs where it is needed. Nothing runs in the background when you are not watching.
@@ -63,9 +74,9 @@ PureFlow is an independent project. Not affiliated with, endorsed by, or sponsor
 |---|---|---|
 | Store icon | `pureflow-store-icon-128x128.png` | 128 x 128 |
 | Screenshot 1 | `pureflow-screenshot-1-ad-free-1280x800.png` | 1280 x 800 |
-| Screenshot 2 | `pureflow-screenshot-2-one-popup-1280x800.png` | 1280 x 800 |
-| Screenshot 3 | `pureflow-screenshot-3-focus-mode-1280x800.png` | 1280 x 800 |
-| Screenshot 4 | `pureflow-screenshot-4-speed-and-sponsors-1280x800.png` | 1280 x 800 |
+| Screenshot 2 | `pureflow-screenshot-2-every-button-1280x800.png` | 1280 x 800 |
+| Screenshot 3 | `pureflow-screenshot-3-every-website-1280x800.png` | 1280 x 800 |
+| Screenshot 4 | `pureflow-screenshot-4-focus-mode-1280x800.png` | 1280 x 800 |
 | Screenshot 5 | `pureflow-screenshot-5-how-to-use-1280x800.png` | 1280 x 800 |
 | Small promo tile | `pureflow-small-promo-tile-440x280.png` | 440 x 280 |
 | Marquee promo tile | `pureflow-marquee-promo-tile-1400x560.png` | 1400 x 560 |
@@ -74,7 +85,7 @@ Upload the screenshots in this order (1 to 5). The first one is what people see 
 
 **Additional fields**
 - Official URL: leave empty, or your site (dineshshinde.com) if it is verified in Search Console
-- Homepage URL: link to your `how-to-use.html` page once it is online (optional)
+- Homepage URL: the public guide, `docs/index.html` (e.g. https://dineshdcshinde.github.io/PureFlow/ once GitHub Pages is on)
 - Support URL: your email or GitHub issues page
 
 ---

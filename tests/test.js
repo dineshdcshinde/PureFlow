@@ -1382,8 +1382,13 @@ async function runBackground(syncData = {}) {
   const origSet = chrome.storage.sync.set;
   chrome.storage.sync.set = async (v) => { await origSet(v); listeners.changed.forEach((l) => l(Object.fromEntries(Object.keys(v).map((k) => [k, {}])), "sync")); };
   chrome.runtime.onMessage = { addListener: (l) => listeners.message.push(l) };
-  chrome.runtime.onInstalled = chrome.runtime.onStartup = { addListener() {} };
-  chrome.tabs = { query: async () => [], onRemoved: { addListener() {} }, onUpdated: { addListener() {} } };
+  listeners.installed = [];
+  chrome.runtime.onInstalled = { addListener: (l) => listeners.installed.push(l) };
+  chrome.runtime.onStartup = { addListener() {} };
+  chrome.runtime.getManifest = () => ({ version: "2.0.0", content_scripts: [] });
+  state.opened = [];
+  chrome.tabs = { query: async () => [], create: async (x) => { state.opened.push(x.url); return {}; },
+    onRemoved: { addListener() {} }, onUpdated: { addListener() {} } };
   chrome.declarativeNetRequest = {
     updateEnabledRulesets: async ({ enableRulesetIds = [], disableRulesetIds = [] }) => {
       enableRulesetIds.forEach((id) => state.rulesets.add(id)); disableRulesetIds.forEach((id) => state.rulesets.delete(id));
@@ -1407,7 +1412,48 @@ async function runBackground(syncData = {}) {
   w.eval(read("background.js"));
   await sleep(50);
   const send = (message, sender) => new Promise((resolve) => listeners.message.forEach((l) => l(message, sender, resolve)));
-  return { state, chrome, send };
+  const install = (details) => listeners.installed.forEach((l) => l(details));
+  return { state, chrome, send, install };
+}
+
+async function testWelcome() {
+  console.log("47. Welcome page: on install and new releases, never on small fixes; popup link opens it");
+  const b = await runBackground();
+  const page = "chrome-extension://x/welcome/welcome.html";
+  b.install({ reason: "install" });
+  await sleep(10);
+  check("first install opens 'You're all set'", b.state.opened.at(-1) === page + "?from=install");
+  b.install({ reason: "update", previousVersion: "1.0.0" });
+  await sleep(10);
+  check("1.0 -> 2.0 opens 'What's new'", b.state.opened.at(-1) === page + "?from=update" && b.state.opened.length === 2);
+  b.install({ reason: "update", previousVersion: "2.0.0" }); // reloading the extension
+  b.install({ reason: "update", previousVersion: "2.0.3" }); // a small fix
+  b.install({ reason: "chrome_update" });
+  await sleep(10);
+  check("reloads, small fixes and browser updates stay quiet", b.state.opened.length === 2);
+  b.send({ type: "open-welcome" }, { id: "test-id" });
+  await sleep(10);
+  check("popup link opens the page", b.state.opened.at(-1) === page && b.state.opened.length === 3);
+  b.send({ type: "open-welcome" }, { id: "someone-else" });
+  await sleep(10);
+  check("...but nothing outside PureFlow can open it", b.state.opened.length === 3);
+
+  const html = read("welcome/welcome.html");
+  check("version filled in", !html.includes("{{") && html.includes(`What's new in v${JSON.parse(fs.readFileSync(path.join(__dirname, "..", "brand.json"), "utf8")).version}`) && fs.existsSync(path.join(EXT, "welcome", "every-button.png")));
+  check("no inline script (extension pages forbid it)", !/<script>(?!<\/script>)/.test(html) && /<script src="welcome\.js"><\/script>/.test(html));
+  check("privacy policy is next to it", fs.existsSync(path.join(EXT, "welcome", "privacy.html")));
+
+  const modeFor = (url) => {
+    const dom = new JSDOM(html, { url, runScripts: "outside-only" });
+    dom.window.eval(read("welcome/welcome.js"));
+    return dom.window.document.body.className;
+  };
+  check("?from=install shows the install view", modeFor("chrome-extension://x/welcome/welcome.html?from=install") === "mode-install");
+  check("an update or the popup link shows what's new", modeFor("chrome-extension://x/welcome/welcome.html?from=update") === "mode-update" &&
+    modeFor("chrome-extension://x/welcome/welcome.html") === "mode-update");
+  check("on the website it shows how to install", modeFor("https://example.github.io/PureFlow/") === "mode-web");
+  const docs = fs.readFileSync(path.join(__dirname, "..", "docs", "index.html"), "utf8");
+  check("website (docs/index.html) is the same page", docs === html);
 }
 
 async function testWebBlocking() {
@@ -1628,6 +1674,7 @@ function testBuilds() {
   testFilterFiles();
   await testWebBlocking();
   await testSiteCard();
+  await testWelcome();
   testBuilds();
   console.log(`\n${passed} passed, ${failed} failed`);
   process.exit(failed ? 1 : 0);

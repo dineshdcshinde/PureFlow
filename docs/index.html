@@ -3,50 +3,323 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>How to use PureFlow</title>
-  <style>
-    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #16181b; }
-    h1 { font-size: 30px; margin-bottom: 4px; }
-    h2 { font-size: 19px; margin-top: 34px; }
-    ol li, ul li { margin: 8px 0; }
-    .muted { color: #6b7280; }
-    .tip { background: #eef7f5; border-radius: 10px; padding: 12px 16px; }
-    a { color: #0f9f8f; }
-  </style>
+  <title>Welcome to PureFlow</title>
+  <meta name="description" content="PureFlow blocks ads on YouTube and every website. See what's new in v2.0.0 and how to use it in 30 seconds." />
+  <link rel="stylesheet" href="welcome.css" />
 </head>
-<body>
-  <h1>How to use PureFlow</h1>
-  <p class="muted">Ad-free, distraction-free watching. Takes 30 seconds to set up.</p>
+<!--
+  welcome/welcome.html
+  One page, three moments (welcome.js picks one; nothing else changes):
+    ?from=install  first install          "You're all set" + 3 steps, then what it can do
+    ?from=update   new release (2.0, 3.0) "What's new" first, then a quick reminder
+    (none)         opened from the popup  same as update
+    on the web     docs/index.html        how to install it, then what it can do
+  2.0.0 is filled in by scripts/build.js from brand.json.
+-->
+<body class="mode-web">
+  <header class="top wrap">
+    <span class="brand">
+      <svg class="logo" viewBox="0 0 128 128" aria-hidden="true">
+        <rect width="128" height="128" rx="28" fill="#17191c" />
+        <path d="M56 38v52l40-26z" fill="#fff" />
+        <rect x="24" y="48" width="20" height="8" rx="4" fill="#2cc5b3" />
+        <rect x="30" y="68" width="14" height="8" rx="4" fill="#2cc5b3" />
+      </svg>
+      PureFlow
+    </span>
+    <span class="pill">v2.0.0</span>
+  </header>
 
-  <h2>Get started</h2>
-  <ol>
-    <li>Install PureFlow from the Chrome Web Store.</li>
-    <li>Click the puzzle icon at the top right of Chrome and click the pin next to PureFlow, so its icon is always visible.</li>
-    <li>Open any video. Ads are blocked straight away. There is nothing to set up.</li>
-  </ol>
+  <main class="wrap flow">
+    <!-- ===== Hero: one per mode ===== -->
+    <section class="hero only-install">
+      <p class="eyebrow"><span class="dot"></span> PureFlow is on</p>
+      <h1>You're all set.<br />Ads are already gone.</h1>
+      <p class="lead">There is nothing to set up. Open any video and just watch. No ads, no waiting.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">Open YouTube and try it</a>
+        <a class="btn ghost" href="#steps">How to use it</a>
+      </div>
+    </section>
 
-  <h2>The popup</h2>
-  <p>Click the PureFlow icon to open it.</p>
-  <ul>
-    <li><strong>On/off switch</strong> (top right): pause PureFlow any time. Turn it back on and any ad on screen is stopped at once.</li>
-    <li><strong>Stats</strong>: how many ads were blocked and how much time you saved.</li>
-    <li><strong>Allow ads on this channel</strong>: shows while a video is open. Switch it on to support that creator. Starts from their next video.</li>
-    <li><strong>Focus</strong>: hide Shorts, comments, recommendations and end-of-video suggestions.</li>
-    <li><strong>Speed</strong>: tap 1x to 3x. The video changes right away and PureFlow remembers it for the next ones. "Off" leaves speed alone.</li>
-    <li><strong>Skip sponsor parts</strong>: jumps over paid segments inside videos. Off until you turn it on.</li>
-    <li><strong>Add your name</strong> (bottom): type your name and press <em>Save</em>. The greeting uses it. It stays on your computer.</li>
-    <li><strong>Reset stats</strong> (bottom): start your counters again from zero.</li>
-  </ul>
+    <section class="hero only-update">
+      <p class="eyebrow"><span class="dot"></span> Updated to v2.0.0</p>
+      <h1>PureFlow just got better.</h1>
+      <p class="lead">Your settings are kept. Here is everything new, and how to use each one in one line.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">Open YouTube and try it</a>
+        <a class="btn ghost" href="#new">See what's new</a>
+      </div>
+    </section>
 
-  <h2>Good to know</h2>
-  <ul>
-    <li>If an ad ever slips through, PureFlow mutes it and skips it. You may see "Ad blocked, back in a sec" for a moment.</li>
-    <li>After PureFlow updates, the popup may say <em>"Refresh this tab to finish updating PureFlow"</em>. Press <em>Refresh</em> once and it goes away.</li>
-    <li>Everything stays in your browser. See the <a href="privacy.html">privacy policy</a>.</li>
-  </ul>
+    <section class="hero only-web">
+      <p class="eyebrow"><span class="dot"></span> Free · Private · Light</p>
+      <h1>Watch without ads.<br />Browse without ads.</h1>
+      <p class="lead">PureFlow is a free add-on for your browser. It removes ads on YouTube and on every other website, and adds a few handy video tools. Nothing about you ever leaves your computer.</p>
+      <div class="actions">
+        <a class="btn" href="#install">Get PureFlow, it's free</a>
+        <a class="btn ghost" href="#new">What it can do</a>
+      </div>
+    </section>
 
-  <p class="tip">Something not working? Turn PureFlow off and on from the popup, or refresh the tab. Still stuck? Email <a href="mailto:YOUR-SUPPORT-EMAIL">YOUR-SUPPORT-EMAIL</a>.</p>
+    <!-- ===== Before you have it (web page only) ===== -->
+    <section class="block only-web" id="install">
+      <h2>Install it in 1 minute</h2>
+      <p class="sub">An "extension" is a small add-on for your browser. It works in Chrome, Edge and Firefox on a computer.</p>
+      <ol class="steps">
+        <li>
+          <span class="num">1</span>
+          <div>
+            <h3>Open PureFlow in your browser's store</h3>
+            <p>Chrome: the Chrome Web Store. Edge: Edge Add-ons. Firefox: Firefox Add-ons. Search for <b>PureFlow</b>.</p>
+            <a class="btn small" href="https://chromewebstore.google.com/search/PureFlow" target="_blank" rel="noopener">Search the Chrome Web Store</a>
+          </div>
+        </li>
+        <li>
+          <span class="num">2</span>
+          <div>
+            <h3>Click <span class="key-btn">Add to Chrome</span>, then <span class="key-btn">Add extension</span></h3>
+            <p>That's it. It installs in a few seconds and starts working by itself. This page opens again inside the browser to say hello.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">3</span>
+          <div>
+            <h3>Pin it and open a video</h3>
+            <p>Steps below. Ads are gone right away.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-  <p class="muted" style="margin-top:40px">PureFlow is an independent project. Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. YouTube is a trademark of Google LLC.</p>
+    <!-- ===== 3 steps ===== -->
+    <section class="block" id="steps">
+      <h2 class="only-install only-web">Use it in 3 easy steps</h2>
+      <h2 class="only-update">Quick reminder: how to use PureFlow</h2>
+      <ol class="cards three">
+        <li class="card">
+          <div class="visual">
+            <div class="mock-toolbar" aria-hidden="true">
+              <!-- Chrome's own toolbar, right end: address bar, Extensions (puzzle), profile, menu -->
+              <div class="tb-row">
+                <span class="url"></span>
+                <span class="tb-icon puzzle hot">
+                  <svg viewBox="0 0 24 24"><path d="M5.5 7.5h3.5a1.8 1.8 0 1 1 3 0h3.5a1 1 0 0 1 1 1v3.5a1.8 1.8 0 1 1 0 3v3.5a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-3.5a1.8 1.8 0 1 0 0-3v-3.5a1 1 0 0 1 1-1z" /></svg>
+                  <span class="callout">1. Click</span>
+                </span>
+                <span class="tb-avatar"></span>
+                <span class="tb-dots">⋮</span>
+              </div>
+              <div class="menu-pop">
+                <span class="menu-title">Extensions</span>
+                <span class="menu-row">
+                  <svg class="mini-logo" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#17191c" /><path d="M56 38v52l40-26z" fill="#fff" /><rect x="24" y="48" width="20" height="8" rx="4" fill="#2cc5b3" /><rect x="30" y="68" width="14" height="8" rx="4" fill="#2cc5b3" /></svg> PureFlow
+                  <span class="pin hot"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" /></svg><span class="callout">2. Pin</span></span>
+                </span>
+              </div>
+            </div>
+          </div>
+          <span class="num">1</span>
+          <h3>Pin PureFlow</h3>
+          <p>At the top right of your browser, next to your profile picture, click the <b>puzzle piece</b> <svg class="inline-puzzle" viewBox="0 0 24 24" aria-label="puzzle piece icon"><path d="M5.5 7.5h3.5a1.8 1.8 0 1 1 3 0h3.5a1 1 0 0 1 1 1v3.5a1.8 1.8 0 1 1 0 3v3.5a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-3.5a1.8 1.8 0 1 0 0-3v-3.5a1 1 0 0 1 1-1z" /></svg>. Then click the <b>pin</b> next to PureFlow. Now its icon stays in your toolbar.</p>
+        </li>
+        <li class="card">
+          <div class="visual">
+            <div class="mock-video" aria-hidden="true">
+              <div class="toast"><span class="check">✓</span> No ads. Enjoy.</div>
+              <span class="bar"><i></i></span>
+            </div>
+          </div>
+          <span class="num">2</span>
+          <h3>Open any video</h3>
+          <p>Ads are blocked by themselves. You don't switch anything on. Other websites lose their ads too.</p>
+        </li>
+        <li class="card">
+          <div class="visual">
+            <div class="mock-fab-wrap" aria-hidden="true">
+              <span class="mock-fab"><svg class="mini-logo" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#17191c" /><path d="M56 38v52l40-26z" fill="#fff" /><rect x="24" y="48" width="20" height="8" rx="4" fill="#2cc5b3" /><rect x="30" y="68" width="14" height="8" rx="4" fill="#2cc5b3" /></svg></span>
+              <span class="hand">👆</span>
+            </div>
+          </div>
+          <span class="num">3</span>
+          <h3>Tap the round button</h3>
+          <p>On YouTube, a small <b>PureFlow button</b> sits at the bottom right. Tap it for speed, quality, screenshot and more.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== What's new / what it can do ===== -->
+    <section class="block" id="new">
+      <h2 class="only-update">What's new in v2.0.0</h2>
+      <h2 class="only-install only-web">What PureFlow can do</h2>
+      <p class="sub">Each one has a tiny "how to use" line. Most work without you touching anything.</p>
+
+      <article class="card wide">
+        <div class="wide-text">
+          <span class="tag">New</span>
+          <h3>The floating PureFlow button</h3>
+          <p>All the video tools in one small row, right on the page. Drag the button anywhere; it stays where you put it.</p>
+          <p class="how"><b>How:</b> on YouTube, tap the round button at the bottom right. Tap again to fold it away.</p>
+        </div>
+        <div class="visual dark">
+          <div class="mock-dock" aria-hidden="true">
+            <span class="mock-fab"><svg class="mini-logo" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#17191c" /><path d="M56 38v52l40-26z" fill="#fff" /><rect x="24" y="48" width="20" height="8" rx="4" fill="#2cc5b3" /><rect x="30" y="68" width="14" height="8" rx="4" fill="#2cc5b3" /></svg></span>
+            <span class="seg"><i>−</i> 1.5× <i>+</i></span>
+            <span class="seg">1080p ▾</span>
+            <span class="vsep"></span>
+            <svg viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.7l1.6-2.4A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.2.6L16.8 7h2.7A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" /><path d="M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" /></svg>
+            <svg viewBox="0 0 24 24"><path d="M17 3l3 3-3 3" /><path d="M4 12v-1a5 5 0 0 1 5-5h11" /><path d="M7 21l-3-3 3-3" /><path d="M20 12v1a5 5 0 0 1-5 5H4" /></svg>
+            <svg viewBox="0 0 24 24" class="on"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" /><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /></svg>
+            <span class="vsep"></span>
+            <svg viewBox="0 0 24 24"><path d="M4 7h9" /><path d="M17 7h3" /><path d="M4 17h3" /><path d="M11 17h9" /><path d="M15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" /><path d="M9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" /></svg>
+          </div>
+          <ul class="legend">
+            <li><b>− 1.5× +</b> slower / faster</li>
+            <li><b>1080p</b> picture quality</li>
+            <li><b>camera</b> screenshot</li>
+            <li><b>arrows</b> repeat a part</li>
+            <li><b>circle</b> focus mode</li>
+            <li><b>sliders</b> all settings</li>
+          </ul>
+        </div>
+      </article>
+
+      <figure class="card figure">
+        <img src="every-button.png" width="1280" height="800" loading="lazy"
+             alt="The PureFlow bar with every button labelled: PureFlow button, slower, faster, quality, screenshot (Shift S), repeat a part (Shift L), focus and all settings." />
+      </figure>
+
+      <article class="card wide">
+        <div class="wide-text">
+          <span class="tag">New</span>
+          <h3>No ads on every website</h3>
+          <p>News sites, blogs, recipe pages: banner ads and pop-up ads are removed too, not only on YouTube.</p>
+          <p class="how"><b>How:</b> nothing to do. If one site looks broken, click the PureFlow icon there and switch <b>Block ads on this site</b> off.</p>
+        </div>
+        <div class="visual">
+          <div class="mock-popup" aria-hidden="true">
+            <div class="pop-head"><b>Good evening</b><small>Have a calm evening.</small></div>
+            <div class="pop-row">
+              <span>Block ads on <b>news-site.com</b><small>14 ads blocked on this page</small></span>
+              <span class="switch on"></span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <div class="cards grid">
+        <article class="card">
+          <span class="tag">New</span>
+          <div class="mini-visual" aria-hidden="true">
+            <span class="chip">Auto</span><span class="chip">720p</span><span class="chip sel">1080p</span><span class="chip">4K</span>
+          </div>
+          <h3>Pick your picture quality</h3>
+          <p>Every video starts in the quality you choose, from 144p to 8K. Only the qualities a video really has are shown.</p>
+          <p class="how"><b>How:</b> PureFlow icon → <b>Quality</b>, or <b>1080p ▾</b> on the floating button.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">New</span>
+          <div class="mini-visual" aria-hidden="true">
+            <span class="strike">Up next in 8…</span><span class="arrow">→</span><span class="chip sel">Plays now</span>
+          </div>
+          <h3>No black screen between videos</h3>
+          <p>The next video starts right away, instead of waiting on a dark screen with a countdown.</p>
+          <p class="how"><b>How:</b> already on. Works when YouTube's Autoplay is on.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">New</span>
+          <div class="mini-visual" aria-hidden="true"><kbd>Shift</kbd> + <kbd>S</kbd></div>
+          <h3>Save a screenshot</h3>
+          <p>Save the picture on screen as an image, in one click. It goes to your Downloads folder.</p>
+          <p class="how"><b>How:</b> the camera button on the player, or press <kbd>Shift</kbd>+<kbd>S</kbd>.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">New</span>
+          <div class="mini-visual" aria-hidden="true"><kbd>Shift</kbd> + <kbd>L</kbd></div>
+          <h3>Repeat one part of a video</h3>
+          <p>Great for songs, workouts or a lesson. Mark where it starts and ends, and that part plays again and again.</p>
+          <p class="how"><b>How:</b> press the loop button (or <kbd>Shift</kbd>+<kbd>L</kbd>) at the start, again at the end, a third time to stop.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">New</span>
+          <div class="mini-visual" aria-hidden="true"><span class="chip sel">◎ Focus on</span></div>
+          <h3>Focus mode in one tap</h3>
+          <p>Hides Shorts, comments, suggestions and end screens together, so it's just you and the video.</p>
+          <p class="how"><b>How:</b> the circle button on the floating button. Tap again to bring it all back.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">New</span>
+          <div class="mini-visual" aria-hidden="true"><span class="wheel">🖱️</span> scroll = volume</div>
+          <h3>Volume with the mouse wheel</h3>
+          <p>Scroll up or down over the video to make it louder or quieter. Off until you want it.</p>
+          <p class="how"><b>How:</b> PureFlow icon → <b>Tools</b> → <b>Volume with the mouse wheel</b>.</p>
+        </article>
+
+        <article class="card">
+          <span class="tag">New</span>
+          <div class="mini-visual" aria-hidden="true"><span class="strike">Experiencing interruptions?</span></div>
+          <h3>No more nagging pop-ups</h3>
+          <p>The "Experiencing interruptions?" box no longer gets in your way. Normal messages still show.</p>
+          <p class="how"><b>How:</b> nothing to do.</p>
+        </article>
+
+        <article class="card">
+          <div class="mini-visual" aria-hidden="true"><span class="chip sel">♥ Allow ads here</span></div>
+          <h3>Support creators you love</h3>
+          <p>Want to support a channel? Let its ads play, and keep blocking everywhere else.</p>
+          <p class="how"><b>How:</b> open one of their videos, click the PureFlow icon, switch on <b>Allow ads on this channel</b>.</p>
+        </article>
+      </div>
+      <p class="more">Plus everything you already had: speed from 1× to 3×, skip sponsor parts inside videos (optional), and your ads-blocked and time-saved counters.</p>
+    </section>
+
+    <!-- ===== Questions ===== -->
+    <section class="block" id="faq">
+      <h2>Questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Is PureFlow free?</summary>
+          <p>Yes. Completely free, with no account and no sign-up.</p>
+        </details>
+        <details>
+          <summary>Does it collect my data?</summary>
+          <p>No. No tracking and no analytics. Your settings and counters stay in your browser. <a href="privacy.html" target="_blank">Read the privacy policy</a>.</p>
+        </details>
+        <details>
+          <summary>An ad still showed, or a video is stuck. What do I do?</summary>
+          <p>Reload the page once. Still stuck? Click the PureFlow icon, turn the switch at the top off, reload, then turn it back on.</p>
+        </details>
+        <details>
+          <summary>A website looks broken.</summary>
+          <p>On that website, click the PureFlow icon and switch off <b>Block ads on this site</b>. The page reloads with its ads, and PureFlow remembers your choice.</p>
+        </details>
+        <details>
+          <summary>I don't see the round button on YouTube.</summary>
+          <p>Reload the YouTube tab. If it's still missing, click the PureFlow icon → <b>Tools</b> and switch on <b>Floating PureFlow button</b>. It hides in full screen.</p>
+        </details>
+        <details>
+          <summary>How do I pause PureFlow?</summary>
+          <p>Click the PureFlow icon and use the switch at the top right. Use it again to turn PureFlow back on.</p>
+        </details>
+        <details>
+          <summary>Where can I find this page again?</summary>
+          <p>Click the PureFlow icon, then <b>What's new and how to use</b> at the bottom.</p>
+        </details>
+      </div>
+      <p class="help">Something else? <a href="https://github.com/dineshdcshinde/PureFlow/issues" target="_blank" rel="noopener">Tell us here</a>. Every message is read.</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <p>PureFlow 2.0.0 · <a href="privacy.html" target="_blank">Privacy</a></p>
+    <p class="muted">PureFlow is an independent project. Not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. YouTube is a trademark of Google LLC.</p>
+  </footer>
+
+  <script src="welcome.js"></script>
 </body>
 </html>

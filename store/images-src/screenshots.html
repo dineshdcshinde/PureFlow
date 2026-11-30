@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>PureFlow store screenshots</title>
+<!--
+  Source for the store screenshots in store/images/. One file, one screenshot per ?s=...
+  Re-render (1280 x 800) with:  node store/images-src/render.js
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; }
+  body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; color: #16181b;
+    background: radial-gradient(1200px 800px at 100% 100%, #dcefea 0%, transparent 60%), linear-gradient(135deg, #f6f8f8, #eaf3f1); }
+  .shot { display: none; position: absolute; inset: 0; padding: 0 90px; align-items: center; gap: 60px; }
+  .shot.show { display: flex; }
+  .text { width: 470px; flex: none; }
+  .brand { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; margin-bottom: 28px; }
+  .brand svg { width: 40px; height: 40px; }
+  h1 { font-size: 58px; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; margin-bottom: 22px; }
+  .lead { font-size: 21px; line-height: 1.5; color: #4b5563; }
+  .new { display: inline-block; font-size: 14px; font-weight: 700; letter-spacing: .05em; color: #0f9f8f; background: #d6efea; padding: 5px 12px; border-radius: 8px; margin-bottom: 18px; }
+  .foot { position: absolute; left: 90px; bottom: 26px; font-size: 14px; color: #8a9099; }
+  .art { flex: 1; display: grid; place-items: center; }
+
+  /* video with the floating button */
+  .video { position: relative; width: 640px; height: 400px; border-radius: 20px; overflow: hidden;
+    background: linear-gradient(160deg, #24435a 0%, #101a22 100%); box-shadow: 0 30px 70px rgba(16,40,40,.22); }
+  .sun { position: absolute; right: 120px; top: 110px; width: 90px; height: 90px; border-radius: 50%; background: #d4ae60; }
+  .hill { position: absolute; left: 0; right: 0; bottom: 0; height: 200px; background: #2c5263; clip-path: polygon(0 60%, 25% 15%, 45% 45%, 62% 20%, 100% 50%, 100% 100%, 0 100%); }
+  .hill.b { height: 150px; background: #1d3441; clip-path: polygon(0 70%, 20% 35%, 42% 60%, 66% 25%, 100% 55%, 100% 100%, 0 100%); }
+  .progress { position: absolute; left: 20px; right: 20px; bottom: 18px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.3); }
+  .progress i { display: block; width: 38%; height: 100%; border-radius: 2px; background: #2cc5b3; }
+  .dock { position: absolute; right: 20px; bottom: 40px; display: flex; align-items: center; gap: 6px; height: 50px; padding: 0 10px 0 3px;
+    border-radius: 999px; background: rgba(24,24,26,.94); color: #fff; border: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 10px 30px rgba(0,0,0,.35); font-size: 15px; font-weight: 500; white-space: nowrap; }
+  .fab { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; }
+  .fab svg { width: 28px; height: 28px; }
+  .seg { display: flex; align-items: center; height: 38px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,.08); gap: 8px; }
+  .dock .ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; margin: 0 5px; }
+  .ic.on { color: #2cc5b3; }
+  .sep { width: 1px; height: 22px; background: rgba(255,255,255,.18); }
+  .labels { position: absolute; left: 0; right: 0; top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 30px; }
+  .labels span { background: rgba(255,255,255,.95); color: #16181b; font-size: 15px; font-weight: 600; padding: 8px 14px; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+
+  /* a website with its ads gone */
+  .site { position: relative; width: 560px; height: 470px; border-radius: 16px; background: #fff; box-shadow: 0 30px 70px rgba(16,40,40,.18); overflow: hidden; }
+  .chrome { height: 44px; background: #f1f3f4; display: flex; align-items: center; gap: 10px; padding: 0 14px; }
+  .chrome .addr { flex: 1; height: 28px; border-radius: 14px; background: #fff; font-size: 13px; color: #5f6368; display: flex; align-items: center; padding: 0 14px; }
+  .chrome svg { width: 26px; height: 26px; }
+  .page { padding: 22px 26px; }
+  .line { height: 12px; border-radius: 6px; background: #e8eaed; margin-bottom: 12px; }
+  .line.h { height: 22px; width: 80%; background: #cfd3d8; margin-bottom: 18px; }
+  .img { height: 140px; border-radius: 10px; background: linear-gradient(135deg, #cfe4f0, #e8f1e9); margin: 8px 0 18px; }
+  .gone { width: 52%; border: 2px dashed #b9e3dc; border-radius: 10px; height: 60px; display: grid; place-items: center; color: #0f9f8f; font-size: 14px; font-weight: 600; margin-bottom: 16px; background: #f3fbf9; }
+  .pop { position: absolute; right: 14px; top: 52px; width: 290px; background: #fff; border-radius: 14px; box-shadow: 0 16px 40px rgba(0,0,0,.2); border: 1px solid #ececef; font-size: 14px; }
+  .pop .h { padding: 14px 16px; border-bottom: 1px solid #ececef; }
+  .pop .h b { font-size: 17px; display: block; }
+  .pop small { display: block; color: #6b7280; font-size: 12.5px; }
+  .pop .r { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; }
+  .sw { width: 38px; height: 22px; border-radius: 999px; background: #0f9f8f; position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+
+  /* how to use */
+  .steps { display: grid; gap: 26px; margin-top: 6px; }
+  .step { display: flex; gap: 18px; align-items: flex-start; }
+  .num { flex: none; width: 42px; height: 42px; border-radius: 50%; background: #0f9f8f; color: #fff; font-size: 20px; font-weight: 700; display: grid; place-items: center; }
+  .step b { display: block; font-size: 23px; margin-bottom: 4px; }
+  .step div span { font-size: 18px; color: #4b5563; line-height: 1.45; }
+  .how .text { width: 560px; }
+  .how h1 { margin-bottom: 30px; }
+  .stack { display: grid; gap: 40px; justify-items: center; }
+  .bar { width: 440px; background: #fff; border-radius: 14px; box-shadow: 0 20px 50px rgba(16,40,40,.15); padding: 12px 14px; display: flex; align-items: center; gap: 12px; position: relative; }
+  .bar .addr { flex: 1; height: 30px; border-radius: 15px; background: #f1f3f4; }
+  .puzzle { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; box-shadow: 0 0 0 3px #0f9f8f; }
+  .puzzle { position: relative; }
+  .puzzle svg { width: 26px; height: 26px; fill: none; stroke: #3c4043; stroke-width: 2; stroke-linejoin: round; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; background: linear-gradient(135deg, #f2b46b, #d9785b); flex: none; }
+  .dots { font-size: 24px; font-weight: 700; color: #3c4043; line-height: 1; }
+  .bar { background: #dfe3e8; }
+  .bar .addr { background: #fff; }
+  .tip { position: absolute; white-space: nowrap; font-size: 14px; font-weight: 700; color: #fff; background: #0f9f8f; padding: 4px 10px; border-radius: 8px; left: 50%; transform: translateX(-50%); }
+  .tip.up { bottom: calc(100% + 10px); }
+  .tip.down { top: calc(100% + 10px); }
+  .tip::after { content: ""; position: absolute; left: 50%; margin-left: -6px; border: 6px solid transparent; }
+  .tip.up::after { top: 100%; border-top-color: #0f9f8f; }
+  .tip.down::after { bottom: 100%; border-bottom-color: #0f9f8f; }
+  .menu { flex-wrap: wrap; }
+  .menu .t { width: 100%; font-size: 13px; color: #6b7280; font-weight: 600; }
+  .pin { position: relative; }
+  .menu { width: 260px; margin: -8px 0 0 160px; background: #fff; border-radius: 12px; box-shadow: 0 16px 40px rgba(16,40,40,.16); padding: 12px 14px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; }
+  .menu svg.l { width: 24px; height: 24px; }
+  .pin { margin-left: auto; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; box-shadow: 0 0 0 3px #0f9f8f; }
+  .pin svg { width: 18px; height: 18px; fill: none; stroke: #0f9f8f; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .small-video { width: 440px; height: 210px; }
+  .small-video .dock { transform: scale(.82); transform-origin: right bottom; right: 14px; bottom: 26px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="logo" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#17191c" /><path d="M56 38v52l40-26z" fill="#fff" /><rect x="24" y="48" width="20" height="8" rx="4" fill="#2cc5b3" /><rect x="30" y="68" width="14" height="8" rx="4" fill="#2cc5b3" /></symbol>
+    <symbol id="cam" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.7l1.6-2.4A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.2.6L16.8 7h2.7A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" /><path d="M12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" /></symbol>
+    <symbol id="loop" viewBox="0 0 24 24"><path d="M17 3l3 3-3 3" /><path d="M4 12v-1a5 5 0 0 1 5-5h11" /><path d="M7 21l-3-3 3-3" /><path d="M20 12v1a5 5 0 0 1-5 5H4" /></symbol>
+    <symbol id="focus" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z" /><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z" /></symbol>
+    <symbol id="settings" viewBox="0 0 24 24"><path d="M4 7h9" /><path d="M17 7h3" /><path d="M4 17h3" /><path d="M11 17h9" /><path d="M15 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" /><path d="M9 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" /></symbol>
+    <symbol id="puzzle" viewBox="0 0 24 24"><path d="M5.5 7.5h3.5a1.8 1.8 0 1 1 3 0h3.5a1 1 0 0 1 1 1v3.5a1.8 1.8 0 1 1 0 3v3.5a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-3.5a1.8 1.8 0 1 0 0-3v-3.5a1 1 0 0 1 1-1z" /></symbol>
+  </defs>
+</svg>
+
+<template id="dock">
+  <div class="dock">
+    <span class="fab"><svg><use href="#logo" /></svg></span>
+    <span class="seg">− &nbsp;1.5× &nbsp;+</span>
+    <span class="seg">1080p ▾</span>
+    <span class="sep"></span>
+    <svg class="ic"><use href="#cam" /></svg>
+    <svg class="ic"><use href="#loop" /></svg>
+    <svg class="ic on"><use href="#focus" /></svg>
+    <span class="sep"></span>
+    <svg class="ic"><use href="#settings" /></svg>
+  </div>
+</template>
+
+<!-- 2: the floating button -->
+<section class="shot" id="floating-button">
+  <div class="text">
+    <div class="brand"><svg><use href="#logo" /></svg> PureFlow</div>
+    <span class="new">NEW IN v2.0.0</span>
+    <h1>One button.<br />Every tool.</h1>
+    <p class="lead">Tap the round PureFlow button on any video: speed, quality, screenshot, repeat a part, focus and all settings, in one row.</p>
+  </div>
+  <div class="art">
+    <div class="video">
+      <div class="sun"></div><div class="hill"></div><div class="hill b"></div>
+      <div class="labels"><span>Speed</span><span>Quality</span><span>Screenshot</span><span>Repeat a part</span><span>Focus</span></div>
+      <div class="progress"><i></i></div>
+      <div data-dock></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3: every website -->
+<section class="shot" id="every-website">
+  <div class="text">
+    <div class="brand"><svg><use href="#logo" /></svg> PureFlow</div>
+    <span class="new">NEW IN v2.0.0</span>
+    <h1>No ads on any website.</h1>
+    <p class="lead">News, blogs, recipes: banner and pop-up ads are gone too. One switch per site if a page ever needs its ads.</p>
+  </div>
+  <div class="art">
+    <div class="site">
+      <div class="chrome"><span class="addr">news-site.com/today</span><svg><use href="#logo" /></svg></div>
+      <div class="page">
+        <div class="line h"></div>
+        <div class="gone">Ad removed</div>
+        <div class="line"></div><div class="line" style="width:92%"></div><div class="line" style="width:70%"></div>
+        <div class="img"></div>
+        <div class="line"></div><div class="line" style="width:85%"></div>
+      </div>
+      <div class="pop">
+        <div class="h"><b>Good evening</b><small>Have a calm evening.</small></div>
+        <div class="r"><span>Block ads on <b>news-site.com</b><small>14 ads blocked on this page</small></span><span class="sw"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5: how to use -->
+<section class="shot how" id="how-to-use">
+  <div class="text">
+    <div class="brand"><svg><use href="#logo" /></svg> PureFlow</div>
+    <h1>Ready in 30 seconds</h1>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><div><b>Pin PureFlow</b><span>Click the puzzle piece next to your profile picture (top right), then the pin next to PureFlow.</span></div></div>
+      <div class="step"><span class="num">2</span><div><b>Open any video or website</b><span>Ads are gone straight away. Nothing to set up.</span></div></div>
+      <div class="step"><span class="num">3</span><div><b>Tap the round button</b><span>Speed, quality, screenshot and more, right on the video.</span></div></div>
+    </div>
+  </div>
+  <div class="art">
+    <div class="stack">
+      <div class="bar"><span class="addr"></span><span class="puzzle"><svg><use href="#puzzle" /></svg><span class="tip up">1. Click</span></span><span class="avatar"></span><span class="dots">⋮</span></div>
+      <div class="menu"><span class="t">Extensions</span><svg class="l"><use href="#logo" /></svg> PureFlow <span class="pin"><svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 4 4H6l4-4zM12 13v8" /></svg><span class="tip down">2. Pin</span></span></div>
+      <div class="video small-video"><div class="sun" style="width:60px;height:60px;top:30px;right:60px"></div><div class="hill"></div><div class="hill b"></div><div class="progress"><i></i></div><div data-dock></div></div>
+    </div>
+  </div>
+</section>
+
+<p class="foot">Not affiliated with YouTube.</p>
+
+<script>
+  const tpl = document.getElementById("dock");
+  document.querySelectorAll("[data-dock]").forEach((el) => el.replaceWith(tpl.content.cloneNode(true)));
+  const id = new URLSearchParams(location.search).get("s") || "floating-button";
+  document.getElementById(id).classList.add("show");
+</script>
+</body>
+</html>

@@ -272,6 +272,11 @@
       $("greeting").hidden = false;
     }
 
+    /** The welcome page (what's new, how to use) in a new tab. The background opens it, so the on-page panel can too. */
+    function openWelcome() {
+      Promise.resolve(chrome.runtime.sendMessage({ type: "open-welcome" })).catch(() => {});
+    }
+
     /** Refresh: hide the note at once, reload the tab, check again when it has loaded. */
     function refreshTab() {
       if (!activeTab?.id) return;
@@ -314,6 +319,7 @@
       $("name-input").addEventListener("keydown", (e) => { if (e.key === "Escape") finishNameEdit(false); });
       $("reset-stats").addEventListener("click", () => stats.reset());
       $("refresh-tab").addEventListener("click", refreshTab);
+      $("whats-new").addEventListener("click", openWelcome);
 
       const offSettings = settings.onChange((next) => { if (!stopped) renderSettings(next); });
       const onStats = (changes, area) => {

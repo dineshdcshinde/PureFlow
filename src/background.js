@@ -65,6 +65,28 @@ chrome.runtime.onStartup.addListener(addToOpenTabs);
 addToOpenTabs(); // also runs when the extension is switched back on
 
 // ---------------------------------------------------------------------------
+// Welcome page (welcome/welcome.html): "You're all set" on first install, "What's new"
+// when a new release arrives (2.0 -> 2.1 or 3.0). Small fixes (2.0.0 -> 2.0.1) and
+// reloading the extension stay quiet: nobody wants a new tab for those.
+// ---------------------------------------------------------------------------
+const releaseOf = (version) => String(version || "").split(".").slice(0, 2).join(".");
+
+function openWelcome(from) {
+  const page = "welcome/welcome.html" + (from ? `?from=${from}` : "");
+  return chrome.tabs.create({ url: chrome.runtime.getURL(page) }).catch(() => {});
+}
+
+chrome.runtime.onInstalled.addListener(({ reason, previousVersion } = {}) => {
+  if (reason === "install") openWelcome("install");
+  else if (reason === "update" && releaseOf(previousVersion) !== releaseOf(chrome.runtime.getManifest().version)) openWelcome("update");
+});
+
+// "What's new and how to use" in the popup and the on-page settings panel.
+chrome.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type === "open-welcome" && sender.id === chrome.runtime.id) openWelcome();
+});
+
+// ---------------------------------------------------------------------------
 // Files for the parts PureFlow draws on YouTube (content/assets.js): the settings page
 // for the "All settings" panel, and the icon. Sent as text and data: URLs, so websites
 // never need (or get) access to any PureFlow file.

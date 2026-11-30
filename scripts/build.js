@@ -11,6 +11,10 @@
  *   2. Make manifest.json = platforms/base.json + platforms/<browser>.json
  *      ({{name}}, {{version}}... are filled in from brand.json)
  *   3. Write brand.js so the scripts and popup know the extension's name
+ *   4. Fill the version into the welcome page, and add the privacy policy next to it
+ *
+ * A full build also refreshes the public website (docs/index.html) from the same
+ * welcome page, so the page people see before and after installing never drifts apart.
  *
  * No dependencies: plain Node.js 18+.
  */
@@ -50,6 +54,15 @@ function makeManifest(platform, brand) {
   return fillBrand(merged, brand);
 }
 
+/** "2.0.0" -> "2.0": what people call a release. */
+const shortVersion = (version) => String(version).split(".").slice(0, 2).join(".");
+
+/** The welcome page with {{version}} and {{shortVersion}} filled in. */
+function welcomeHtml(brand) {
+  const html = fs.readFileSync(path.join(SRC, "welcome", "welcome.html"), "utf8");
+  return fillBrand(html, { ...brand, shortVersion: shortVersion(brand.version) });
+}
+
 function build(platform) {
   const brand = readJson("brand.json");
   const out = path.join(DIST, platform);
@@ -57,11 +70,24 @@ function build(platform) {
   fs.cpSync(SRC, out, { recursive: true });
   fs.writeFileSync(path.join(out, "manifest.json"), JSON.stringify(makeManifest(platform, brand), null, 2) + "\n");
   fs.writeFileSync(path.join(out, "brand.js"), `globalThis.YAS_BRAND = ${JSON.stringify(brand)};\n`);
+  fs.writeFileSync(path.join(out, "welcome", "welcome.html"), welcomeHtml(brand));
+  fs.copyFileSync(path.join(ROOT, "docs", "privacy.html"), path.join(out, "welcome", "privacy.html"));
   console.log(`built dist/${platform}  (${brand.name} ${brand.version})`);
+}
+
+/** docs/ is the public website: the same welcome page, shown as "how to install". */
+function buildDocs() {
+  const brand = readJson("brand.json");
+  const docs = path.join(ROOT, "docs");
+  fs.writeFileSync(path.join(docs, "index.html"), welcomeHtml(brand));
+  for (const file of ["welcome.css", "welcome.js", "every-button.png"]) fs.copyFileSync(path.join(SRC, "welcome", file), path.join(docs, file));
+  console.log(`built docs/index.html  (${brand.name} ${brand.version})`);
 }
 
 function main() {
   const wanted = process.argv.slice(2);
+  if (wanted.length === 1 && wanted[0] === "docs") return buildDocs();
+  if (!wanted.length) buildDocs();
   const targets = wanted.length ? wanted : PLATFORMS;
   for (const platform of targets) {
     if (!PLATFORMS.includes(platform)) {
@@ -73,4 +99,4 @@ function main() {
 }
 
 if (require.main === module) main();
-module.exports = { build, makeManifest, deepMerge, fillBrand, PLATFORMS };
+module.exports = { build, buildDocs, makeManifest, deepMerge, fillBrand, shortVersion, PLATFORMS };
