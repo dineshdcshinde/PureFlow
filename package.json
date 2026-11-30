@@ -3,7 +3,7 @@
   "private": true,
   "description": "Ad-free, distraction-free YouTube. One engine, built for Chrome, Edge and Firefox.",
   "scripts": {
-    "build": "rm -rf dist && node scripts/build.js",
+    "build": "node scripts/clean.js && node scripts/zip.js all",
     "build:chrome": "node scripts/build.js chrome",
     "build:edge": "node scripts/build.js edge",
     "build:firefox": "node scripts/build.js firefox",
